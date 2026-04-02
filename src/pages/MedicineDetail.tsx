@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import React, { useState } from 'react';
 import { useParams, useNavigate } from 'react-router';
 import { Button } from '../app/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../app/components/ui/card';
@@ -7,10 +7,10 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '../app/components/ui/t
 import { Alert, AlertDescription, AlertTitle } from '../app/components/ui/alert';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '../app/components/ui/dialog';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '../app/components/ui/table';
-import { ArrowLeft, AlertTriangle, Star, Heart, TrendingDown, Building2, MapPin } from 'lucide-react';
+import { ArrowLeft, AlertTriangle, Star, Heart, TrendingDown, MapPin } from 'lucide-react';
 import { medicines, pharmacies, medicinePrices, alternatives, reviews } from '../data/mockData';
 import { motion } from 'motion/react';
-import { BarChart, Bar, LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, RadarChart, PolarGrid, PolarAngleAxis, PolarRadiusAxis, Radar } from 'recharts';
+import { BarChart, Bar, LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, RadarChart, PolarGrid, PolarAngleAxis, PolarRadiusAxis, Radar } from 'recharts';
 
 export function MedicineDetail() {
   const { id } = useParams();

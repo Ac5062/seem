@@ -1,4 +1,6 @@
+import React from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router';
+import { ThemeProvider } from 'next-themes';
 import { AuthProvider, useAuth } from '../contexts/AuthContext';
 import { Toaster } from './components/ui/sonner';
 import { SplashScreen } from '../pages/SplashScreen';
@@ -84,11 +86,13 @@ function AppRoutes() {
 
 export default function App() {
   return (
-    <BrowserRouter>
-      <AuthProvider>
-        <AppRoutes />
-        <Toaster position="top-right" richColors />
-      </AuthProvider>
-    </BrowserRouter>
+    <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+      <BrowserRouter>
+        <AuthProvider>
+          <AppRoutes />
+          <Toaster position="top-right" richColors />
+        </AuthProvider>
+      </BrowserRouter>
+    </ThemeProvider>
   );
 }

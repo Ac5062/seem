@@ -1,5 +1,6 @@
-import { useState } from 'react';
+import React, { useState } from 'react';
 import { useNavigate } from 'react-router';
+import { useTheme } from 'next-themes';
 import { useAuth } from '../contexts/AuthContext';
 import { Button } from '../app/components/ui/button';
 import { Input } from '../app/components/ui/input';
@@ -12,7 +13,8 @@ import { BarChart, Bar, LineChart, Line, PieChart, Pie, Cell, XAxis, YAxis, Cart
 
 export function Dashboard() {
   const [searchQuery, setSearchQuery] = useState('');
-  const [darkMode, setDarkMode] = useState(false);
+  const { theme, setTheme } = useTheme();
+  const darkMode = theme === 'dark';
   const { user, logout } = useAuth();
   const navigate = useNavigate();
 
@@ -64,8 +66,7 @@ export function Dashboard() {
   ];
 
   const toggleDarkMode = () => {
-    setDarkMode(!darkMode);
-    document.documentElement.classList.toggle('dark');
+    setTheme(darkMode ? 'light' : 'dark');
   };
 
   // Data for charts

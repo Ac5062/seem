@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useNavigate, useSearchParams } from 'react-router';
 import { Input } from '../app/components/ui/input';
 import { Button } from '../app/components/ui/button';
@@ -29,22 +29,23 @@ export function MedicineSearch() {
     // Simulate API call
     await new Promise(resolve => setTimeout(resolve, 500));
     
-    let filtered = medicines;
-    
+    // Always create a copy to avoid mutating the shared medicines array
+    let filtered = [...medicines];
+
     if (query) {
-      filtered = medicines.filter(med =>
+      filtered = filtered.filter(med =>
         med.name.toLowerCase().includes(query.toLowerCase()) ||
         med.brand.toLowerCase().includes(query.toLowerCase()) ||
         med.genericName.toLowerCase().includes(query.toLowerCase()) ||
         med.saltComposition.some(salt => salt.toLowerCase().includes(query.toLowerCase()))
       );
     }
-    
+
     if (category !== 'all') {
       filtered = filtered.filter(med => med.category === category);
     }
-    
-    // Sort results
+
+    // Sort results (safe: operating on our local copy)
     if (sortBy === 'price-low') {
       filtered.sort((a, b) => a.price - b.price);
     } else if (sortBy === 'price-high') {

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import React, { useState } from 'react';
 import { useNavigate } from 'react-router';
 import { useAuth } from '../contexts/AuthContext';
 import { Button } from '../app/components/ui/button';
@@ -420,6 +420,17 @@ function MedicineForm({ initialData, onSubmit, onCancel }: MedicineFormProps) {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
+      <div className="space-y-2">
+        <Label htmlFor="name">Medicine Name</Label>
+        <Input
+          id="name"
+          placeholder="e.g., Paracetamol 500mg"
+          value={formData.name}
+          onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+          required
+        />
+      </div>
+
       <div className="grid grid-cols-2 gap-4">
         <div className="space-y-2">
           <Label htmlFor="brand">Brand Name</Label>
@@ -492,6 +503,21 @@ function MedicineForm({ initialData, onSubmit, onCancel }: MedicineFormProps) {
           value={formData.manufacturer}
           onChange={(e) => setFormData({ ...formData, manufacturer: e.target.value })}
           required
+        />
+      </div>
+
+      <div className="space-y-2">
+        <Label htmlFor="saltComposition">Salt Composition</Label>
+        <Input
+          id="saltComposition"
+          placeholder="e.g., Paracetamol 500mg (comma-separated for multiple)"
+          value={formData.saltComposition.join(', ')}
+          onChange={(e) =>
+            setFormData({
+              ...formData,
+              saltComposition: e.target.value.split(',').map(s => s.trim()).filter(Boolean)
+            })
+          }
         />
       </div>
 
